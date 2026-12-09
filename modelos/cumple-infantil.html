@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumple 5 de Benja · Misión espacial</title>
+<meta name="claude:search" content="Invitación web de cumpleaños infantil con temática espacial: se entra lanzando un cohete con cuenta regresiva 3, 2, 1, y un planeta con anillos abre la fiesta. Incluye fecha de lanzamiento con mapa y cuenta regresiva, plan de vuelo, pasaporte espacial con el nombre de cada chico, info para papás, deseos de regalo, confirmación por WhatsApp y despedida. Azul noche, coral, amarillo y menta con música alegre. También llamada invitación digital de cumple de 5 años o tarjeta de cumpleaños para chicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: joyful, adventurous, made for a five-year-old and their friends
+   IDEA a space mission: launch the rocket 3-2-1 and fly to Planet Benja
+   PICTURE a ringed planet with a big 5, a rocket and shooting stars in a navy sky
+   COLOUR navy night, coral, sunshine yellow, mint, soft lilac, white (one fixed palette)
+   TYPE Baloo 2 chunky rounded for headings, Nunito for text
+   LAYOUT full-screen scenes in one centred column; side dots and music pill float above */
+:root{color-scheme:dark;--night:#18224d;--night2:#232f66;--coral:#ff8a6b;--sun:#ffd166;--mint:#7fd6c2;--lilac:#b9a8ff;--white:#fdfbff;--soft:#c3c9ea;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--white);font:400 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% 0%,#2a3878,var(--night) 60%) fixed,var(--night)}
+body.locked{overflow:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2}
+.scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;padding:72px max(7vw,22px)}
+.in{width:100%;max-width:520px}
+.tag{display:inline-block;font:800 12px/1 "Baloo 2",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--night);background:var(--sun);padding:8px 14px;border-radius:999px;margin:0 0 14px}
+h2{font:800 clamp(34px,9vw,46px)/1.05 "Baloo 2",sans-serif;margin:0 0 14px}
+p{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:800 17px "Baloo 2",sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--coral);color:#2a1610;box-shadow:0 6px 0 #c9603f}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c9603f}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--white);box-shadow:none;border:1.5px solid var(--line)}
+.btn.mint{background:var(--mint);color:#0f2e28;box-shadow:0 6px 0 #4ea893}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card{background:rgba(35,47,102,.82);border:1.5px solid var(--line);border-radius:30px;padding:clamp(22px,6vw,34px);backdrop-filter:blur(4px)}
+.fine{font-size:14px;color:var(--soft);margin:10px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+/* entrada: despegue */
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px;background:radial-gradient(100% 70% at 50% 30%,#2e3d84,var(--night));transition:opacity .9s ease,visibility .9s;overflow:hidden}
+.intro.gone{opacity:0;visibility:hidden}
+.intro h1{font:800 clamp(30px,8.5vw,42px)/1.05 "Baloo 2",sans-serif;margin:0}
+.pad{position:relative;width:180px;height:250px;margin:6px 0}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rocket{transform-box:fill-box;transform-origin:50% 100%;animation:shake .25s ease-in-out infinite alternate paused}
+.intro.go .rocket{animation:shake .08s linear infinite alternate,lift 1.6s .9s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes shake{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+@keyframes lift{to{transform:translateY(-900px)}}
+.fire{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .3s}
+.intro.go .fire{transform:scaleY(1);animation:fire .1s linear infinite alternate}
+@keyframes fire{from{transform:scaleY(.85)}to{transform:scaleY(1.15)}}
+.puff{opacity:0}
+.intro.go .puff{animation:puff 1.6s ease-out forwards}
+@keyframes puff{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.cnt{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);font:800 120px/1 "Baloo 2",sans-serif;color:var(--sun);text-shadow:0 8px 30px rgba(255,209,102,.5);pointer-events:none}
+.cnt.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+.skip{background:none;border:0;color:var(--soft);font:700 12px Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-height:44px}
+.intro.go .hide-go{opacity:0;transition:opacity .3s}
+/* música y puntos */
+.music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:50;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(24,34,77,.85);color:var(--white);font:800 13px "Baloo 2",sans-serif;letter-spacing:.08em;cursor:pointer}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:4px;background:var(--sun);border-radius:2px}
+.music.on .eq i{animation:eq .7s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.45s}.eq i:nth-child(4){animation-delay:-.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.dots{position:fixed;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:45;display:grid;gap:3px}
+.dots a{display:grid;place-items:center;width:24px;height:24px}
+.dots a::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:transform .3s,background .3s}
+.dots a.on::before{background:var(--sun);transform:scale(1.5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* portada */
+.planet{width:min(86vw,400px);aspect-ratio:1/1}
+.planet svg{width:100%;height:100%;overflow:visible}
+.spin{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{animation:orbit 9s linear infinite;transform-origin:200px 200px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.float{animation:float 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.name{font:800 clamp(66px,20vw,108px)/.9 "Baloo 2",sans-serif;margin:0;color:var(--white);text-shadow:0 6px 0 var(--coral)}
+.sub{font:700 clamp(19px,5vw,22px)/1.3 "Baloo 2",sans-serif;color:var(--sun);margin:10px 0 0;letter-spacing:.04em}
+/* misión */
+.facts{display:grid;gap:14px;margin:4px 0 20px}
+.fact{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.07);border-radius:20px;padding:12px 14px}
+.fact .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.fact svg{width:28px;height:28px;stroke:#18224d;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fact b{display:block;font:800 11px Nunito,sans-serif;letter-spacing:.2em;color:var(--soft)}
+.fact span{font:700 clamp(18px,4.8vw,21px)/1.25 "Baloo 2",sans-serif}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 18px}
+.count div{background:var(--night);border:1.5px solid var(--line);border-radius:18px;padding:12px 2px}
+.count b{display:block;font:800 clamp(28px,8vw,40px)/1 "Baloo 2",sans-serif;color:var(--sun);font-variant-numeric:tabular-nums}
+.count small{font:800 10px Nunito,sans-serif;letter-spacing:.16em;color:var(--soft)}
+/* plan de vuelo */
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:left}
+.plan li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.07);border-radius:20px;padding:12px 14px}
+.plan .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px}
+.plan svg{width:28px;height:28px;stroke:#18224d;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plan time{display:block;font:800 13px Nunito,sans-serif;letter-spacing:.14em;color:var(--sun)}
+.plan span{font:700 19px/1.2 "Baloo 2",sans-serif}
+/* pasaporte */
+form{display:grid;gap:14px;text-align:left;margin-top:8px}
+label,.lbl{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+input,select,textarea{width:100%;font:600 16px Nunito,sans-serif;color:#18224d;background:var(--white);border:0;border-radius:16px;padding:12px 15px;min-height:52px}
+textarea{min-height:90px;resize:vertical}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors label{margin:0;position:relative;cursor:pointer}
+.colors input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.colors span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 3px var(--night2)}
+.colors input:checked+span{border-color:var(--white)}
+.colors input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.ticket{display:none;margin-top:18px;background:var(--white);color:#18224d;border-radius:24px;overflow:hidden;text-align:left;position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.ticket.on{display:block;animation:tin .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tin{from{transform:translateY(20px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.ticket .top{background:var(--tc,#ff8a6b);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ticket .top b{font:800 18px "Baloo 2",sans-serif;color:#18224d;letter-spacing:.06em}
+.ticket .top svg{width:34px;height:34px;flex:none}
+.ticket .body{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px;padding:16px 18px 18px;border-top:3px dashed rgba(24,34,77,.2)}
+.ticket small{display:block;font:800 10px Nunito,sans-serif;letter-spacing:.2em;color:#6a7299}
+.ticket .v{font:800 20px/1.15 "Baloo 2",sans-serif;margin-bottom:8px;overflow-wrap:anywhere}
+.ticket .astro{width:90px;height:90px;border-radius:50%;background:#e9ecfb;display:grid;place-items:center;align-self:center}
+.ticket .astro svg{width:74px;height:74px}
+.ticket .bar{height:30px;margin:0 18px 16px;background:repeating-linear-gradient(90deg,#18224d 0 2px,transparent 2px 5px,#18224d 5px 6px,transparent 6px 9px)}
+/* papis */
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.info div{background:rgba(255,255,255,.07);border-radius:20px;padding:16px}
+.info .e{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.info svg{width:24px;height:24px;stroke:#18224d;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.info b{display:block;font:700 18px/1.2 "Baloo 2",sans-serif;margin-bottom:2px}
+.info small{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+/* deseos */
+.wishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 18px}
+.wishes span{font:700 15px "Baloo 2",sans-serif;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid var(--line)}
+.alias{font:800 clamp(20px,5.6vw,26px)/1.2 "Baloo 2",sans-serif;letter-spacing:.05em;overflow-wrap:anywhere;margin:4px 0 2px;color:var(--sun)}
+/* confirmación */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:52px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06);color:var(--white);font:700 15px Nunito,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;padding:4px 8px}
+.seg input{width:18px;height:18px;min-height:0;accent-color:var(--coral);flex:none}
+.seg label:has(input:checked){border-color:var(--sun);background:rgba(255,209,102,.14)}
+.err{color:#ffb4a3;font-size:14px;margin:0;min-height:1.2em}
+.out{display:none;background:rgba(255,255,255,.08);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:600 15px/1.55 Nunito,sans-serif;margin:0 0 12px;color:var(--white)}
+.bye .big{font:800 clamp(42px,12vw,64px)/1 "Baloo 2",sans-serif;display:block;margin:10px 0 14px;text-shadow:0 5px 0 var(--coral)}
+footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--soft);padding:0 20px 40px}
+@media(max-width:620px){.scene{padding-left:18px;padding-right:38px}}
+@media(max-width:360px){.info{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<div class="intro" id="intro">
+  <p class="tag hide-go" style="margin:0">Misión especial</p>
+  <h1 class="hide-go">¡Preparate para despegar!</h1>
+  <div class="pad">
+    <svg viewBox="0 0 180 250" aria-hidden="true">
+      <g class="puff" style="transform-origin:90px 230px">
+        <circle cx="50" cy="228" r="26" fill="#e8ebfa"/><circle cx="130" cy="228" r="26" fill="#e8ebfa"/><circle cx="90" cy="236" r="30" fill="#fff"/>
+      </g>
+      <rect x="40" y="226" width="100" height="12" rx="6" fill="#3b4785"/>
+      <path d="M60 238l-10 12M120 238l10 12" stroke="#3b4785" stroke-width="6" stroke-linecap="round"/>
+      <g class="rocket">
+        <path class="fire" d="M78 196c0 22 6 34 12 44 6-10 12-22 12-44z" fill="#ffd166"/>
+        <path class="fire" d="M84 196c0 14 3 22 6 28 3-6 6-14 6-28z" fill="#ff8a6b"/>
+        <path d="M62 150l-18 30v18l22-14zM118 150l18 30v18l-22-14z" fill="#ff8a6b"/>
+        <path d="M90 20c26 22 34 60 30 140l-8 36H68l-8-36c-4-80 4-118 30-140z" fill="#fdfbff"/>
+        <path d="M90 20c10 8 18 20 23 34H67c5-14 13-26 23-34z" fill="#ff8a6b"/>
+        <circle cx="90" cy="96" r="18" fill="#7fd6c2" stroke="#3b4785" stroke-width="6"/>
+        <circle cx="84" cy="90" r="5" fill="#fff" opacity=".6"/>
+        <path d="M80 196l-4 8h28l-4-8" fill="#3b4785"/>
+        <text x="90" y="160" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#18224d">5</text>
+      </g>
+    </svg>
+    <div class="cnt" id="cnt" aria-live="assertive"></div>
+  </div>
+  <button class="btn hide-go" id="launch" type="button">¡Despegar! 🚀</button>
+  <button class="skip hide-go" id="quiet" type="button">Entrar sin sonido</button>
+</div>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Activar o pausar la música"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MÚSICA</button>
+<nav class="dots" id="dots" aria-label="Secciones"></nav>
+
+<main>
+  <section class="scene" id="portada" data-t="Portada">
+    <div class="planet">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="pl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb199"/><stop offset=".6" stop-color="#ff8a6b"/><stop offset="1" stop-color="#d9603f"/></radialGradient>
+          <clipPath id="pc"><circle cx="200" cy="200" r="110"/></clipPath>
+        </defs>
+        <ellipse cx="200" cy="210" rx="180" ry="44" fill="none" stroke="#ffd166" stroke-width="14" opacity=".5" transform="rotate(-14 200 210)"/>
+        <circle cx="200" cy="200" r="110" fill="url(#pl)"/>
+        <g clip-path="url(#pc)">
+          <g class="spin">
+            <circle cx="150" cy="150" r="20" fill="#d9603f" opacity=".5"/><circle cx="250" cy="250" r="28" fill="#d9603f" opacity=".45"/><circle cx="260" cy="150" r="12" fill="#d9603f" opacity=".5"/><circle cx="140" cy="260" r="14" fill="#ffb199" opacity=".6"/>
+          </g>
+          <path d="M90 230c60 20 160 20 220 0v20c-60 20-160 20-220 0z" fill="#fff" opacity=".18"/>
+        </g>
+        <text x="200" y="240" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="130" fill="#18224d" opacity=".9">5</text>
+        <path d="M24 236c60 40 290 30 352-34" fill="none" stroke="#ffd166" stroke-width="14" stroke-linecap="round" transform="rotate(-6 200 210)"/>
+        <g class="orbit"><g class="float">
+          <circle cx="200" cy="40" r="16" fill="#7fd6c2"/><circle cx="194" cy="35" r="4" fill="#fff" opacity=".6"/>
+        </g></g>
+        <g class="float" style="animation-delay:-1.4s">
+          <g transform="translate(300 60) rotate(30)">
+            <path d="M0 -26c10 8 13 24 11 52H-11C-13 -2 -10 -18 0 -26z" fill="#fdfbff"/>
+            <path d="M-11 14l-8 12h8zM11 14l8 12h-8z" fill="#ff8a6b"/>
+            <circle cx="0" cy="-4" r="6" fill="#7fd6c2"/>
+            <path d="M-5 28c0 8 3 12 5 16 2-4 5-8 5-16z" fill="#ffd166"/>
+          </g>
+        </g>
+        <g fill="#ffd166"><path d="M60 80l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M340 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M70 320l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>
+      </svg>
+    </div>
+    <p class="tag">¡Estás invitado a mi cumple!</p>
+    <h1 class="name">BENJA</h1>
+    <p class="sub">cumple 5 años y despega a una aventura espacial</p>
+  </section>
+
+  <section class="scene" id="mision" data-t="Lanzamiento">
+    <div class="in card">
+      <p class="tag">Datos de la misión</p>
+      <h2>Fecha de lanzamiento</h2>
+      <div class="facts">
+        <div class="fact"><span class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>CUÁNDO</b><span>Sábado 20 de febrero, de 16 a 19 h</span></div></div>
+        <div class="fact"><span class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>BASE ESPACIAL</b><span>Pelotero Planeta Kids</span><small style="display:block;color:var(--soft);font-size:14px">Mitre 2150</small></div></div>
+      </div>
+      <div class="row"><a class="btn" id="map" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Agendar</a></div>
+      <p class="tag" style="margin:24px 0 0;background:var(--lilac)">Cuenta regresiva</p>
+      <div id="cd"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="plan" data-t="Plan de vuelo">
+    <div class="in">
+      <p class="tag">Plan de vuelo</p>
+      <h2>¿Qué vamos a hacer?</h2>
+      <ul class="plan" id="planList"></ul>
+    </div>
+  </section>
+
+  <section class="scene" id="pasaporte" data-t="Pasaporte">
+    <div class="in card">
+      <p class="tag">Pasaporte espacial</p>
+      <h2>¡Sacá tu boleto!</h2>
+      <p>Escribí el nombre del astronauta y elegí su color favorito.</p>
+      <form id="pf" novalidate>
+        <div><label for="pname">Nombre del astronauta</label><input id="pname" maxlength="18" autocomplete="off"></div>
+        <div><span class="lbl">Color favorito</span><div class="colors" id="colors"></div></div>
+        <p class="err" id="perr" aria-live="polite"></p>
+        <button class="btn mint" type="submit">Crear mi pasaporte</button>
+      </form>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div class="top"><b>PASAPORTE ESPACIAL</b><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="10" fill="#18224d"/><ellipse cx="17" cy="18" rx="16" ry="5" fill="none" stroke="#18224d" stroke-width="2.5" transform="rotate(-14 17 18)"/></svg></div>
+        <div class="body">
+          <div><small>PASAJERO</small><div class="v" id="tname"></div><small>DESTINO</small><div class="v">Planeta Benja</div><small>DESPEGUE</small><div class="v" style="margin:0">20/02 · 16 h · Puerta 5</div></div>
+          <div class="astro"><svg viewBox="0 0 74 74"><circle cx="37" cy="34" r="24" fill="#fff" stroke="#18224d" stroke-width="3"/><rect x="21" y="24" width="32" height="20" rx="10" fill="var(--tc,#ff8a6b)"/><circle cx="29" cy="31" r="3" fill="#fff" opacity=".8"/><path d="M20 58h34v10H20z" fill="#fff" stroke="#18224d" stroke-width="3"/></svg></div>
+        </div>
+        <div class="bar"></div>
+      </div>
+      <p class="fine" id="tip" style="display:none">¡Sacale captura y mostrala el día del cumple!</p>
+    </div>
+  </section>
+
+  <section class="scene" id="papis" data-t="Info para papás">
+    <div class="in">
+      <p class="tag">Para mamás y papás</p>
+      <h2>Info importante</h2>
+      <div class="info" id="info"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="regalos" data-t="Regalos">
+    <div class="in card">
+      <p class="tag">Mi deseo de cumple</p>
+      <h2>¿Qué me gusta?</h2>
+      <p>Lo mejor es que vengas a jugar. Si querés traerme algo, me encantan:</p>
+      <div class="wishes"><span>🧱 Bloques</span><span>📚 Libros de cuentos</span><span>🦖 Dinosaurios</span><span>🎨 Pinturas</span><span>🚀 Todo lo espacial</span></div>
+      <p class="fine" style="margin:0">O podés colaborar con mi alcancía:</p>
+      <p class="alias" id="alias">BENJA.CUMPLE.CINCO</p>
+      <p class="fine" style="margin:0 0 16px">Titular: Romina S.</p>
+      <button class="btn ghost" id="copyAlias" type="button">Copiar alias</button>
+    </div>
+  </section>
+
+  <section class="scene" id="confirmar" data-t="Confirmación">
+    <div class="in card">
+      <p class="tag">Confirmá antes del 14/02</p>
+      <h2>¿Subís a la nave?</h2>
+      <form id="rsvp" novalidate>
+        <div><label for="kid">Nombre del astronauta</label><input id="kid"></div>
+        <div><span class="lbl">¿Viene?</span><div class="seg"><label><input type="radio" name="va" value="si" checked> ¡Sí, vamos!</label><label><input type="radio" name="va" value="no"> No puede</label></div></div>
+        <div><span class="lbl">¿Se queda un adulto?</span><div class="seg"><label><input type="radio" name="ad" value="Se queda un adulto" checked> Sí</label><label><input type="radio" name="ad" value="Lo dejamos y lo pasamos a buscar"> No, lo dejamos</label></div></div>
+        <div><label for="alg">Alergias o comidas especiales (opcional)</label><input id="alg"></div>
+        <div><label for="tel">Teléfono de un adulto</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+        <p class="err" id="err" aria-live="polite"></p>
+        <button class="btn" type="submit">Confirmar por WhatsApp</button>
+        <div class="out" id="out"><pre id="txt"></pre><div class="row" style="justify-content:flex-start"><a class="btn mint" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn ghost" type="button" id="cp">Copiar</button></div><p class="fine">WhatsApp de confirmación: +54 9 11 5555-0000</p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="scene bye" id="despedida" data-t="Despedida">
+    <div class="in">
+      <p class="tag">Fin de la transmisión</p>
+      <span class="big">¡Nos vemos en el espacio!</span>
+      <p style="color:var(--soft)">Benja, mamá Romi y papá Gastón</p>
+      <button class="btn ghost" id="replay" type="button">Despegar otra vez 🚀</button>
+    </div>
+  </section>
+</main>
+
+<footer>Invitación de muestra: nombres, lugar, alias y teléfono son de ejemplo.</footer>
+
+<script>
+{
+  const EVENT = new Date(2027, 1, 20, 16, 0, 0);
+  const END = new Date(2027, 1, 20, 19, 0, 0);
+  const KID = 'Benja';
+  const PHONE = '5493515222172';
+  const PLACE = 'Pelotero Planeta Kids, Mitre 2150';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = n => String(n).padStart(2, '0');
+
+  /* plan de vuelo */
+  const I = {
+    rocket: '<path d="M12 2c3 3 4 7 3 13h-6C8 9 9 5 12 2zM9 15l-3 4h3M15 15l3 4h-3M11 19h2v3h-2z"/>',
+    ball: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    cup: '<path d="M5 8h12v6a6 6 0 0 1-12 0zM17 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+    cake: '<path d="M4 20h16M5 20v-7h14v7M8 13V9h8v4M12 9V6"/><path d="M12 3.5c-.8.8-.8 1.6 0 2 .8-.4.8-1.2 0-2z"/>',
+    sock: '<path d="M9 3h6v8l3 4a3 3 0 0 1-3 5H9a3 3 0 0 1-3-3v-3l3-3z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    leaf: '<path d="M12 21c0-6 3-10 8-12-1 7-4 11-8 12zM12 21C12 15 9 11 4 9c1 7 4 11 8 12z"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+  };
+  const plan = [['16:00', 'Llegada a la base y pelotero', 'ball', 'var(--mint)'], ['16:45', 'Show de burbujas y magia', 'star', 'var(--lilac)'], ['17:30', 'Merienda de astronautas', 'cup', 'var(--sun)'], ['18:15', 'Feliz cumple, torta y piñata', 'cake', 'var(--coral)'], ['19:00', 'Regreso a la Tierra', 'rocket', 'var(--mint)']];
+  $('planList').innerHTML = plan.map(([t, d, i, bg]) => `<li><span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24">${I[i]}</svg></span><div><time>${t}</time><span>${d}</span></div></li>`).join('');
+
+  const info = [['sock', 'Medias antideslizantes', 'Son obligatorias para el pelotero.', 'var(--mint)'], ['clock', 'Retiro a las 19 h', 'Puntual, que la nave aterriza.', 'var(--sun)'], ['leaf', 'Alergias', 'Avisanos al confirmar y preparamos algo especial.', 'var(--lilac)'], ['camera', 'Fotos', 'Va a haber fotógrafa; se las mandamos a todos.', 'var(--coral)']];
+  $('info').innerHTML = info.map(([i, t, d, bg]) => `<div><span class="e" style="background:${bg}"><svg viewBox="0 0 24 24">${I[i]}</svg></span><b>${t}</b><small>${d}</small></div>`).join('');
+
+  /* cuenta y enlaces */
+  const cd = $('cd');
+  const tick = () => {
+    const ms = EVENT - new Date();
+    if (ms <= 0) { cd.innerHTML = '<p class="sub">¡Hoy despegamos!</p>'; clearInterval(timer); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    cd.innerHTML = `<div class="count"><div><b>${d}</b><small>${d === 1 ? 'DÍA' : 'DÍAS'}</small></div><div><b>${pad(h)}</b><small>HORAS</small></div><div><b>${pad(m)}</b><small>MIN</small></div><div><b>${pad(s)}</b><small>SEG</small></div></div>`;
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+  const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Cumple 5 de ' + KID) + '&dates=' + ymd(EVENT) + '/' + ymd(END) + '&location=' + encodeURIComponent(PLACE);
+  $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(PLACE);
+
+  /* puntos */
+  const scenes = [...document.querySelectorAll('.scene')];
+  $('dots').innerHTML = scenes.map(s => `<a href="#${s.id}" aria-label="${esc(s.dataset.t)}"><span class="sr">${esc(s.dataset.t)}</span></a>`).join('');
+  const dotEls = [...$('dots').children];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = scenes.indexOf(e.target); dotEls.forEach((d, j) => d.classList.toggle('on', j === i)); } }), { threshold: .5 });
+  scenes.forEach(s => io.observe(s));
+
+  /* cielo con estrellas y estrellas fugaces */
+  const cv = $('sky'), c = cv.getContext('2d');
+  let W = 0, H = 0;
+  const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0); };
+  size();
+  new ResizeObserver(size).observe(cv);
+  const stars = Array.from({ length: innerWidth < 600 ? 70 : 120 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .3, t: Math.random() * 6.28, w: .5 + Math.random() * 1.5 }));
+  let shoot = null;
+  const drawSky = () => {
+    c.clearRect(0, 0, W, H);
+    for (const s of stars) { s.t += .02 * s.w; c.globalAlpha = .3 + .6 * Math.abs(Math.sin(s.t)); c.fillStyle = '#fff'; c.beginPath(); c.arc(s.x * W, s.y * H, s.r, 0, 6.28); c.fill(); }
+    if (!shoot && Math.random() < .006) shoot = { x: Math.random() * W * .7 + W * .3, y: Math.random() * H * .4, l: 0 };
+    if (shoot) {
+      shoot.l += 1; const len = 70, px = shoot.x - shoot.l * 7, py = shoot.y + shoot.l * 3.5;
+      const g = c.createLinearGradient(px, py, px + len, py - len / 2); g.addColorStop(0, 'rgba(255,209,102,.95)'); g.addColorStop(1, 'rgba(255,209,102,0)');
+      c.globalAlpha = 1; c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px + len, py - len / 2); c.stroke();
+      if (shoot.l > 40) shoot = null;
+    }
+    c.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(drawSky);
+  };
+  drawSky();
+
+  /* música alegre compuesta para esta invitación */
+  const mel = [0, 4, 7, 12, 11, 7, 9, null, 5, 9, 12, 14, 12, 9, 7, null, 0, 4, 7, 12, 14, 16, 14, 12, 11, 7, 9, 11, 12, null, null, null];
+  const bass = [0, 0, 5, 5, 0, 0, 7, 7];
+  const base = 392;
+  let ac = null, gain = null, loop = null, nt = 0, st = 0, playing = false;
+  const tone = (t, f, v, len, type) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(gain); o.start(t); o.stop(t + len + .05);
+  };
+  const beat = .2;
+  const pump = () => {
+    while (nt < ac.currentTime + .6) {
+      const m = mel[st % mel.length];
+      if (m !== null) tone(nt, base * 2 ** (m / 12), .035, .18, 'square');
+      if (st % 2 === 0) tone(nt, base / 4 * 2 ** (bass[Math.floor(st / 4) % bass.length] / 12), .07, .22, 'triangle');
+      nt += beat; st++;
+    }
+  };
+  const blip = (f, len) => { if (ac) tone(ac.currentTime, f, .06, len, 'square'); };
+  const mb = $('music');
+  const ensure = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.gain.value = .8; gain.connect(ac.destination); } ac.resume(); };
+  const setMusic = on => {
+    try {
+      if (on) { ensure(); nt = ac.currentTime + .1; clearInterval(loop); loop = setInterval(pump, 100); pump(); playing = true; }
+      else { clearInterval(loop); if (ac) ac.suspend(); playing = false; }
+    } catch (e) { playing = false; }
+    mb.classList.toggle('on', playing); mb.setAttribute('aria-pressed', String(playing));
+  };
+  mb.addEventListener('click', () => setMusic(!playing));
+
+  /* entrada: cuenta 3, 2, 1 y despegue */
+  const intro = $('intro'), cnt = $('cnt');
+  let launching = false;
+  const open = () => { intro.classList.add('gone'); document.body.classList.remove('locked'); };
+  const launch = sound => {
+    if (launching) return; launching = true;
+    if (sound) { try { ensure(); } catch (e) {} }
+    if (reduce) { if (sound) setMusic(true); open(); return; }
+    const nums = ['3', '2', '1'];
+    nums.forEach((n, i) => setTimeout(() => { cnt.textContent = n; cnt.classList.remove('pop'); void cnt.offsetWidth; cnt.classList.add('pop'); if (sound) blip(440, .15); }, i * 700));
+    setTimeout(() => { cnt.textContent = ''; intro.classList.add('go'); if (sound) blip(880, .4); }, 2100);
+    setTimeout(() => { if (sound) setMusic(true); open(); }, 4300);
+  };
+  $('launch').addEventListener('click', () => launch(true));
+  $('quiet').addEventListener('click', () => launch(false));
+  $('replay').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'auto' }); launching = false; intro.classList.remove('go', 'gone'); document.body.classList.add('locked'); });
+
+  /* pasaporte espacial */
+  const COLORS = [['#ff8a6b', 'Coral'], ['#ffd166', 'Amarillo'], ['#7fd6c2', 'Menta'], ['#b9a8ff', 'Lila'], ['#7cc4ff', 'Celeste'], ['#ff9fd2', 'Rosa']];
+  $('colors').innerHTML = COLORS.map(([c, n], i) => `<label><input type="radio" name="col" value="${c}"${i === 0 ? ' checked' : ''} aria-label="${n}"><span style="background:${c}"></span></label>`).join('');
+  $('pf').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('pname').value.trim();
+    if (!n) { $('perr').textContent = 'Escribí el nombre del astronauta.'; $('pname').focus(); return; }
+    $('perr').textContent = '';
+    const col = $('pf').querySelector('input[name=col]:checked').value;
+    const t = $('ticket');
+    t.style.setProperty('--tc', col);
+    $('tname').textContent = n;
+    t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
+    $('tip').style.display = 'block';
+    if (playing) blip(660, .2);
+  });
+
+  /* copiar */
+  const copy = async (text, btn, label) => {
+    try { await navigator.clipboard.writeText(text); btn.textContent = '¡Copiado!'; } catch (e) { btn.textContent = 'Copialo a mano'; }
+    setTimeout(() => { btn.textContent = label; }, 2200);
+  };
+  $('copyAlias').addEventListener('click', e => copy($('alias').textContent, e.currentTarget, 'Copiar alias'));
+
+  /* confirmación */
+  const f = $('rsvp');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const kid = $('kid').value.trim();
+    if (!kid) { $('err').textContent = 'Escribí el nombre del chico o la chica.'; $('kid').focus(); return; }
+    $('err').textContent = '';
+    const va = f.querySelector('input[name=va]:checked').value === 'si';
+    let t;
+    if (va) {
+      const ad = f.querySelector('input[name=ad]:checked').value, alg = $('alg').value.trim(), tel = $('tel').value.trim();
+      t = `¡Hola! ${kid} confirma que va al cumple de ${KID} 🚀\n${ad}.`;
+      if (alg) t += `\nAlergias o comidas especiales: ${alg}`;
+      if (tel) t += `\nTeléfono de un adulto: ${tel}`;
+    } else t = `¡Hola! ${kid} no va a poder ir al cumple de ${KID}. ¡Que lo disfrute mucho!`;
+    $('txt').textContent = t;
+    $('wa').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
+    $('out').classList.add('on');
+  });
+  $('cp').addEventListener('click', e => copy($('txt').textContent, e.currentTarget, 'Copiar'));
+}
+</script>
+</body>
+</html>
